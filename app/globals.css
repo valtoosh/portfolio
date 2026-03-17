@@ -1,26 +1,188 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg-primary: #050505;
+  --color-bg-secondary: #0a0a0a;
+  --color-bg-elevated: #111111;
+  --color-text-primary: #f5f0e8;
+  --color-text-muted: #8a8a8a;
+  --color-gold: #c9a84c;
+  --color-gold-dim: #8b7434;
+  --color-crimson: #8b1a1a;
+  --font-cinzel: var(--font-cinzel);
+  --font-inter: var(--font-inter);
+  --font-mono: var(--font-jetbrains);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    overflow-x: hidden;
+    scroll-behavior: auto;
+  }
+
+  html.lenis, html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto;
+  }
+
+  body {
+    background: #050505;
+    color: #f5f0e8;
+    font-family: var(--font-inter), sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Hide scrollbar but keep functionality */
+  ::-webkit-scrollbar {
+    width: 0;
+    height: 0;
+  }
+
+  ::selection {
+    background: #c9a84c33;
+    color: #f5f0e8;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Custom cursor */
+.cursor {
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  background: #c9a84c;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s ease, height 0.2s ease, background 0.2s ease;
+  mix-blend-mode: difference;
+}
+
+.cursor-follower {
+  position: fixed;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #c9a84c66;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s ease, height 0.3s ease, border-color 0.3s ease;
+}
+
+.cursor.hovered {
+  width: 6px;
+  height: 6px;
+}
+
+.cursor-follower.hovered {
+  width: 52px;
+  height: 52px;
+  border-color: #c9a84c;
+}
+
+/* Section utilities */
+.section-label {
+  font-family: var(--font-cinzel), serif;
+  font-size: 0.7rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: #c9a84c;
+}
+
+/* Horizontal scroll container */
+.h-scroll-track {
+  display: flex;
+  will-change: transform;
+}
+
+/* Gold line animation */
+.gold-line {
+  display: block;
+  height: 1px;
+  background: #c9a84c;
+  transform-origin: left;
+}
+
+/* Clip path reveal */
+.clip-reveal {
+  clip-path: inset(0 100% 0 0);
+}
+
+/* Particles */
+@keyframes float-up {
+  0% {
+    transform: translateY(100vh) translateX(0);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--peak-opacity, 0.5);
+  }
+  85% {
+    opacity: calc(var(--peak-opacity, 0.5) * 0.6);
+  }
+  100% {
+    transform: translateY(-10vh) translateX(var(--drift, 0px));
+    opacity: 0;
+  }
+}
+
+.particle {
+  position: absolute;
+  bottom: 0;
+  width: var(--size, 2px);
+  height: var(--size, 2px);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  animation: float-up var(--duration, 12s) var(--delay, 0s) infinite ease-in;
+  will-change: transform, opacity;
+}
+
+/* Sound toggle bars animation */
+@keyframes sound-pulse {
+  0%, 100% { height: 3px; }
+  50% { height: var(--max-h, 12px); }
+}
+
+.sound-bar {
+  width: 1px;
+  display: block;
+  transition: background-color 0.3s ease;
+}
+
+.sound-bar.playing {
+  animation: sound-pulse var(--bar-duration, 0.8s) var(--bar-delay, 0s) infinite ease-in-out;
+}
+
+/* Touch device cursor fix */
+@media (hover: none) {
+  body {
+    cursor: auto;
+  }
+  .cursor,
+  .cursor-follower {
+    display: none;
+  }
 }
